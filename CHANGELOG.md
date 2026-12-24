@@ -4,6 +4,8 @@ All notable changes to `@fopost/mcp` are documented here.
 
 ## Unreleased
 
+## 0.8.0
+
 ### Fixed
 
 - `generate_caption`, `rewrite_for_platforms` and `repurpose_url` accept all 34 networks the API
