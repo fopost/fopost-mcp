@@ -2,29 +2,45 @@ import { z } from 'zod';
 import type { FoPostClient } from '../client.js';
 import type { ToolDefinition } from '../types.js';
 
-const PLATFORM_ENUM = z.enum([
+// The list GET /v1/platforms answers.
+export const PLATFORMS = [
   'twitter',
-  'linkedin',
-  'facebook',
   'instagram',
-  'telegram',
-  'discord',
-  'slack',
-  'reddit',
-  'pinterest',
-  'snapchat',
-  'tumblr',
-  'dribbble',
-  'mewe',
+  'instagram-business',
+  'facebook',
+  'linkedin',
+  'linkedin-page',
   'tiktok',
   'youtube',
   'bluesky',
   'threads',
   'mastodon',
+  'lemmy',
+  'pinterest',
+  'snapchat',
+  'telegram',
+  'twitch',
+  'discord',
+  'slack',
+  'reddit',
+  'tumblr',
+  'dribbble',
+  'mewe',
   'devto',
+  'hashnode',
   'medium',
+  'substack',
+  'google-business',
   'kick',
-]);
+  'listmonk',
+  'wordpress',
+  'nostr',
+  'whop',
+  'skool',
+  'whatsapp',
+] as const;
+
+const PLATFORM_ENUM = z.enum(PLATFORMS);
 
 export function aiTools(client: FoPostClient): ToolDefinition[] {
   return [
@@ -61,7 +77,7 @@ export function aiTools(client: FoPostClient): ToolDefinition[] {
     {
       name: 'repurpose_url',
       description:
-        'Fetch a blog/article URL and generate one optimized post per requested platform in a single call. The flagship "Developer Content Stack" feature — write once, get 16 versions. Costs 6 AI credits per call regardless of platform count.',
+        'Fetch a blog/article URL and generate one optimized post per requested platform in a single call. Costs 6 AI credits per call regardless of platform count.',
       inputSchema: z.object({
         url: z.string().url(),
         platforms: z.array(PLATFORM_ENUM).min(1),

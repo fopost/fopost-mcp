@@ -6,6 +6,8 @@ All notable changes to `@fopost/mcp` are documented here.
 
 ### Fixed
 
+- `generate_caption`, `rewrite_for_platforms` and `repurpose_url` accept all 34 networks the API
+  connects.
 - Claude Code plugin 0.2.1: the `fopost` skill links to the dashboard and docs on fopost.com, and
   the plugin test refuses an `app.` or `docs.` subdomain link in any skill.
 
